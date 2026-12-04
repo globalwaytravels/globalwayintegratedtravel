@@ -34,7 +34,24 @@
       top: 0;
       z-index: 10;
     }
-    .logo { font-size: 21px; font-weight: bold; color: #38bdf8; }
+    .logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 20px;
+  font-weight: bold;
+  color: #38bdf8;
+  text-decoration: none;
+}
+
+.logo img {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
     nav a { color: #e2e8f0; text-decoration: none; margin-left: 18px; font-size: 15px; }
     nav a:hover { color: #38bdf8; }
 
@@ -154,8 +171,15 @@
     </div>
   </div>
 
-  <header>
-    <div class="logo">Global Way Travels & Tours</div>
+  
+    
+<header>
+<a href="#home" class="logo">
+  <img src="BG_Removed_20261205_013546_0000.png" alt="Global Way Travels & Tours" />
+  <span>Global Way Travels &amp; Tours</span>
+</a>
+
+
     <nav>
       <a href="#tours">ခရီးစဉ်များ</a>
       <a href="#visa">Visa ဝန်ဆောင်မှု</a>
