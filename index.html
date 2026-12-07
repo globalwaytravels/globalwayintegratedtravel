@@ -94,6 +94,22 @@
     }
     .btn-outline:hover { background: #38bdf8; color: #0f172a; }
 
+    .btn-sm {
+      display: inline-block;
+      padding: 8px 14px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: bold;
+      text-decoration: none;
+      margin-top: 8px;
+    }
+    .btn-whatsapp { background: #16a34a; color: #ffffff; }
+    .btn-whatsapp:hover { background: #15803d; }
+    .btn-viber { background: #7c3aed; color: #ffffff; }
+    .btn-viber:hover { background: #6d28d9; }
+    .btn-telegram { background: #0284c7; color: #ffffff; }
+    .btn-telegram:hover { background: #0369a1; }
+
     .section { max-width: 1050px; margin: 52px auto; padding: 0 20px; }
     .section h2 { text-align: center; font-size: 26px; margin-bottom: 24px; }
 
@@ -148,12 +164,24 @@
       padding: 18px;
       text-align: center;
     }
-    .contact-item a {
+    .contact-item a.phone-link {
       color: #0284c7;
       font-weight: bold;
       text-decoration: none;
       display: block;
       margin-top: 6px;
+    }
+    .chat-btns {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+    .hours-note {
+      font-size: 13px;
+      color: #475569;
+      margin-top: 8px;
     }
 
     footer {
@@ -178,7 +206,7 @@
 
   <header>
     <a href="#home" class="logo">
-      <img src="IMG_20261205_031257.png" alt="Global Way Integrated Travel & Tourism" />
+      <img src="IMG_20261205_031257.png" alt="Global Way Integrated Travel &amp; Tourism" />
       <span>Global Way Integrated Travel &amp; Tourism</span>
     </a>
 
@@ -195,7 +223,7 @@
     <p>Domestic and international holiday packages, flight bookings, and global visa services arranged smoothly and reliably in one place.</p>
     <div class="hero-actions">
       <a href="#inquiry" class="btn">Inquire Tour / Visa</a>
-      <a href="tel:09798949942" class="btn btn-outline">Call Now: 09 798 949 942</a>
+      <a href="https://wa.me/959798949942" target="_blank" rel="noopener" class="btn btn-outline">WhatsApp Chat</a>
     </div>
   </section>
 
@@ -255,7 +283,7 @@
       <div class="card">
         <div>
           <h3>India Visa</h3>
-          <p>Tourist, Business, and Medical visa application support with document checklist and guidance.</p>
+          <p>India e-Visa, Tourist, Business, and Medical visa application support with document checklist and guidance.</p>
           <div class="badge">Document Check &amp; Application Support</div>
         </div>
         <a href="#inquiry" class="btn" onclick="selectService('Visa: India (Tourist / Business)')">Apply for Visa</a>
@@ -300,7 +328,7 @@
         </div>
 
         <div class="group">
-          <label for="customerPhone">Phone Number (Viber / WhatsApp)</label>
+          <label for="customerPhone">Phone Number (Viber / WhatsApp / Telegram)</label>
           <input type="tel" id="customerPhone" required placeholder="09xxxxxxxxx" />
         </div>
 
@@ -334,16 +362,27 @@
     <h2>Direct Contact</h2>
     <div class="contact-grid">
       <div class="contact-item">
-        <strong>Hotline / Viber / WhatsApp</strong>
-        <a href="tel:09798949942">09 798 949 942</a>
+        <strong>Hotline / Viber / WhatsApp / Telegram</strong>
+        <a href="tel:09798949942" class="phone-link">09 798 949 942</a>
+        <div class="chat-btns">
+          <a href="https://wa.me/959798949942" target="_blank" rel="noopener" class="btn-sm btn-whatsapp">WhatsApp</a>
+          <a href="viber://chat?number=%2B959798949942" class="btn-sm btn-viber">Viber</a>
+          <a href="https://t.me/+959798949942" target="_blank" rel="noopener" class="btn-sm btn-telegram">Telegram</a>
+        </div>
+        <p class="hours-note">Office Hours: Mon–Sat, 9:00 AM – 5:00 PM (Online inquiries accepted 24/7)</p>
       </div>
+
       <div class="contact-item">
-        <strong>Office Phone</strong>
-        <a href="tel:09781929624">09 781 929 624</a>
+        <strong>Office Phone &amp; Email</strong>
+        <a href="tel:09781929624" class="phone-link">09 781 929 624</a>
+        <a href="mailto:kyawyeyinta@gmail.com" class="phone-link">kyawyeyinta@gmail.com</a>
+        <p class="hours-note">Office Hours: Mon–Sat, 9:00 AM – 5:00 PM (Online inquiries accepted 24/7)</p>
       </div>
+
       <div class="contact-item">
-        <strong>Email</strong>
-        <a href="mailto:kyawyeyinta@gmail.com">kyawyeyinta@gmail.com</a>
+        <strong>Facebook Page</strong>
+        <a href="https://www.facebook.com/share/1EaQJWkBjG/" target="_blank" rel="noopener" class="phone-link">Global Way Travels on Facebook</a>
+        <p class="hours-note">Office Hours: Mon–Sat, 9:00 AM – 5:00 PM (Online inquiries accepted 24/7)</p>
       </div>
     </div>
   </section>
@@ -352,8 +391,10 @@
     <p><strong>Global Way Integrated Travel &amp; Tourism Co.,Ltd</strong></p>
     <p style="margin-top: 6px;">
       Phone: <a href="tel:09798949942">09 798 949 942</a>, <a href="tel:09781929624">09 781 929 624</a> |
-      Email: <a href="mailto:kyawyeyinta@gmail.com">kyawyeyinta@gmail.com</a>
+      Email: <a href="mailto:kyawyeyinta@gmail.com">kyawyeyinta@gmail.com</a> |
+      <a href="https://www.facebook.com/share/1EaQJWkBjG/" target="_blank" rel="noopener">Facebook</a>
     </p>
+    <p style="margin-top: 6px;">Office Hours: Mon–Sat, 9:00 AM – 5:00 PM (Online inquiries accepted 24/7)</p>
     <p style="margin-top: 8px;">© 2026 Global Way Integrated Travel &amp; Tourism Co.,Ltd. All rights reserved.</p>
   </footer>
 
