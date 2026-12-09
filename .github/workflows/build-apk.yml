@@ -128,7 +128,7 @@ jobs:
 
           cat << 'EOF' > app/src/main/res/values/strings.xml
           <resources>
-              <string name="app_name">Global Way Integrade</string>
+              <string name="app_name">Global Way Integrated Travel &amp; Tourism</string>
           </resources>
           EOF
 
