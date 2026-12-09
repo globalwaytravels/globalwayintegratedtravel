@@ -34,6 +34,26 @@ jobs:
           echo "ANDROID_SDK_ROOT=$ANDROID_SDK_ROOT" >> $GITHUB_ENV
           echo "$ANDROID_SDK_ROOT/platform-tools" >> $GITHUB_PATH
 
+      - name: Generate App Icons from Logo
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick
+          LOGO_FILE="IMG_20261205_031257.png"
+          if [ ! -f "$LOGO_FILE" ]; then
+            LOGO_FILE=$(find . -maxdepth 2 -type f -iname "*.png" | head -n 1)
+          fi
+          if [ -n "$LOGO_FILE" ] && [ -f "$LOGO_FILE" ]; then
+            mkdir -p app/src/main/res/mipmap-mdpi \
+                     app/src/main/res/mipmap-hdpi \
+                     app/src/main/res/mipmap-xhdpi \
+                     app/src/main/res/mipmap-xxhdpi \
+                     app/src/main/res/mipmap-xxxhdpi
+            convert "$LOGO_FILE" -resize 48x48^ -gravity center -extent 48x48 app/src/main/res/mipmap-mdpi/ic_launcher.png
+            convert "$LOGO_FILE" -resize 72x72^ -gravity center -extent 72x72 app/src/main/res/mipmap-hdpi/ic_launcher.png
+            convert "$LOGO_FILE" -resize 96x96^ -gravity center -extent 96x96 app/src/main/res/mipmap-xhdpi/ic_launcher.png
+            convert "$LOGO_FILE" -resize 144x144^ -gravity center -extent 144x144 app/src/main/res/mipmap-xxhdpi/ic_launcher.png
+            convert "$LOGO_FILE" -resize 192x192^ -gravity center -extent 192x192 app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
+          fi
+
       - name: Create Android WebView project
         run: |
           mkdir -p app/src/main/java/com/globalway/travel
@@ -108,7 +128,7 @@ jobs:
 
           cat << 'EOF' > app/src/main/res/values/strings.xml
           <resources>
-              <string name="app_name">Global Way Travel</string>
+              <string name="app_name">Global Way Integrade</string>
           </resources>
           EOF
 
@@ -128,6 +148,7 @@ jobs:
 
               <application
                   android:allowBackup="true"
+                  android:icon="@mipmap/ic_launcher"
                   android:label="@string/app_name"
                   android:supportsRtl="true"
                   android:theme="@style/Theme.AppCompat.Light.NoActionBar"
