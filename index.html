@@ -25,24 +25,31 @@
     }
     .top-bar a { color: #ffffff; text-decoration: none; font-weight: bold; }
 
-    header {
+    .site-header {
       background: #0f172a;
       color: #ffffff;
-      padding: 12px 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
+      padding: 10px 16px;
       position: sticky;
       top: 0;
       z-index: 10;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-width: 0;
     }
 
     .logo {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      font-size: 15px;
+      font-size: 14px;
       font-weight: bold;
       color: #38bdf8;
       text-decoration: none;
@@ -57,8 +64,8 @@
     }
 
     .logo img {
-      width: 40px;
-      height: 40px;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
       background: #ffffff;
       padding: 0;
@@ -66,21 +73,23 @@
       flex-shrink: 0;
     }
 
-    .header-right {
+    .header-nav-row {
       display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 10px;
-      flex-shrink: 0;
-      min-width: 0;
+      border-top: 1px solid rgba(148, 163, 184, 0.2);
+      padding-top: 8px;
     }
 
     nav {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
       overflow-x: auto;
       scrollbar-width: none;
-      flex-shrink: 0;
+      min-width: 0;
+      flex: 1 1 auto;
     }
     nav::-webkit-scrollbar { display: none; }
     nav a {
@@ -91,19 +100,13 @@
     }
     nav a:hover, nav a:focus-visible { color: #38bdf8; }
 
-    .gw-status-wrap {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
     .gw-badge {
-      padding: 3px 8px;
+      padding: 3px 9px;
       border-radius: 999px;
       font-size: 11px;
       font-weight: 700;
       white-space: nowrap;
+      flex-shrink: 0;
     }
     .gw-badge.is-open {
       background: #dcfce7;
@@ -114,7 +117,7 @@
       color: #991b1b;
     }
     .gw-lang-btn {
-      padding: 4px 9px;
+      padding: 4px 10px;
       border-radius: 7px;
       border: 1px solid #38bdf8;
       background: #0f172a;
@@ -123,6 +126,7 @@
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
+      flex-shrink: 0;
     }
     .gw-lang-btn:hover, .gw-lang-btn:focus-visible {
       background: #38bdf8;
@@ -187,7 +191,7 @@
     .btn-copy { background: #e2e8f0; color: #0f172a; }
     .btn-copy:hover { background: #cbd5e1; }
 
-    .section { max-width: 1050px; margin: 52px auto; padding: 0 20px; scroll-margin-top: 84px; }
+    .section { max-width: 1050px; margin: 52px auto; padding: 0 20px; scroll-margin-top: 112px; }
     .section h2 { text-align: center; font-size: 26px; margin-bottom: 24px; }
 
     .grid {
@@ -348,24 +352,23 @@
     </div>
   </div>
 
-  <header>
-    <a href="#home" class="logo">
-      <img src="IMG_20261229_192813_023.jpg" alt="Global Way Integrated Travel &amp; Tourism" />
-      <span>Global Way Integrated Travel &amp; Tourism</span>
-    </a>
+  <header class="site-header">
+    <div class="header-top">
+      <a href="#home" class="logo">
+        <img src="IMG_20261229_192813_023.jpg" alt="Global Way Integrated Travel &amp; Tourism" />
+        <span>Global Way Integrated Travel &amp; Tourism</span>
+      </a>
+      <span id="gwOfficeBadge" class="gw-badge is-closed">Closed</span>
+    </div>
 
-    <div class="header-right">
+    <div class="header-nav-row">
       <nav aria-label="Main navigation">
         <a href="#tours" data-i18n="nav_tours">Tours</a>
         <a href="#visa" data-i18n="nav_visa">Visa</a>
         <a href="#inquiry" data-i18n="nav_inquiry">Inquiry</a>
         <a href="#contact" data-i18n="nav_contact">Contact</a>
       </nav>
-
-      <div class="gw-status-wrap">
-        <span id="gwOfficeBadge" class="gw-badge is-closed">Closed</span>
-        <button type="button" id="gwLangToggle" class="gw-lang-btn" aria-label="Switch language">MM</button>
-      </div>
+      <button type="button" id="gwLangToggle" class="gw-lang-btn" aria-label="Switch language">MM</button>
     </div>
   </header>
 
