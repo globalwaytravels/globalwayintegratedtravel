@@ -81,7 +81,7 @@
       font-size: 13px;
       white-space: nowrap;
     }
-    nav a:hover { color: #38bdf8; }
+    nav a:hover, nav a:focus-visible { color: #38bdf8; }
 
     .hero {
       background: linear-gradient(rgba(15, 23, 42, 0.72), rgba(15, 23, 42, 0.72)),
@@ -107,8 +107,10 @@
       cursor: pointer;
       font-size: 15px;
       font-weight: bold;
+      text-align: center;
     }
     .btn:hover { background: #0369a1; }
+    .btn:disabled { opacity: 0.65; cursor: not-allowed; }
 
     .btn-outline {
       background: transparent;
@@ -177,6 +179,12 @@
       border: 1px solid #cbd5e1;
       border-radius: 8px;
       font-size: 15px;
+      background: #ffffff;
+      color: #0f172a;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: 2px solid #0284c7;
+      outline-offset: 1px;
     }
     #resultMsg { margin-top: 0; font-weight: bold; color: #15803d; }
     #resultMsg.is-error { color: #b91c1c; }
@@ -227,6 +235,7 @@
       text-decoration: none;
       display: block;
       margin-top: 6px;
+      overflow-wrap: anywhere;
     }
     .chat-btns {
       display: flex;
@@ -303,7 +312,7 @@
     <p>Domestic and international holiday packages, flight bookings, and global visa services arranged smoothly and reliably in one place.</p>
     <div class="hero-actions">
       <a href="#inquiry" class="btn">Inquire Tour / Visa</a>
-      <a href="https://wa.me/959798949942" target="_blank" rel="noopener" class="btn btn-outline">WhatsApp Chat</a>
+      <a href="https://wa.me/959798949942" target="_blank" rel="noopener noreferrer" class="btn btn-outline">WhatsApp Chat</a>
     </div>
   </section>
 
@@ -316,7 +325,7 @@
           <p>Custom trips to Chaung Tha, Ngwe Saung, Bagan, Inle Lake, Kalaw, and more.</p>
           <div class="badge">Hotel + Transport + Tour Service</div>
         </div>
-        <a href="#inquiry" class="btn" onclick="selectService('Domestic Leisure Tour')">Inquire / Book Now</a>
+        <a href="#inquiry" class="btn" onclick="selectService('Domestic Leisure Tour', event)">Inquire / Book Now</a>
       </div>
 
       <div class="card">
@@ -325,7 +334,7 @@
           <p>Holiday packages to Thailand, Singapore, Vietnam, China, India, Japan, and Europe.</p>
           <div class="badge">Air Ticket + Hotel + Itinerary</div>
         </div>
-        <a href="#inquiry" class="btn" onclick="selectService('International Tour Package')">Inquire / Book Now</a>
+        <a href="#inquiry" class="btn" onclick="selectService('International Tour Package', event)">Inquire / Book Now</a>
       </div>
 
       <div class="card">
@@ -334,7 +343,7 @@
           <p>Tailored private itineraries for families, companies, and group travelers.</p>
           <div class="badge">Flexible Travel Dates Available</div>
         </div>
-        <a href="#inquiry" class="btn" onclick="selectService('Custom Group & Family Tour')">Inquire / Book Now</a>
+        <a href="#inquiry" class="btn" onclick="selectService('Custom Group & Family Tour', event)">Inquire / Book Now</a>
       </div>
     </div>
   </section>
@@ -348,7 +357,7 @@
           <p>Myanmar eVisa, Tourist Visa, Business Visa, and Stay Extension assistance for international visitors.</p>
           <div class="badge">Fast Online &amp; Embassy Processing</div>
         </div>
-        <a href="#inquiry" class="btn" onclick="selectService('Visa: Myanmar (Tourist / Business)')">Apply for Visa</a>
+        <a href="#inquiry" class="btn" onclick="selectService('Visa: Myanmar (Tourist / Business)', event)">Apply for Visa</a>
       </div>
 
       <div class="card">
@@ -357,7 +366,7 @@
           <p>Tourist (L), Business (M), and Family Visit visa assistance including online form &amp; embassy submission.</p>
           <div class="badge">Online Review &amp; Document Prep</div>
         </div>
-        <a href="#inquiry" class="btn" onclick="selectService('Visa: China (Tourist / Business)')">Apply for Visa</a>
+        <a href="#inquiry" class="btn" onclick="selectService('Visa: China (Tourist / Business)', event)">Apply for Visa</a>
       </div>
 
       <div class="card">
@@ -366,7 +375,7 @@
           <p>India e-Visa, Tourist, Business, and Medical visa application support with document checklist and guidance.</p>
           <div class="badge">Document Check &amp; Application Support</div>
         </div>
-        <a href="#inquiry" class="btn" onclick="selectService('Visa: India (Tourist / Business)')">Apply for Visa</a>
+        <a href="#inquiry" class="btn" onclick="selectService('Visa: India (Tourist / Business)', event)">Apply for Visa</a>
       </div>
 
       <div class="card">
@@ -375,7 +384,7 @@
           <p>Tourist visa and business visa application support.</p>
           <div class="badge">Document Check &amp; Preparation</div>
         </div>
-        <a href="#inquiry" class="btn" onclick="selectService('Visa: Thailand / Singapore')">Apply for Visa</a>
+        <a href="#inquiry" class="btn" onclick="selectService('Visa: Thailand / Singapore', event)">Apply for Visa</a>
       </div>
 
       <div class="card">
@@ -384,7 +393,7 @@
           <p>Assistance with passport documents, photos, bank statements, and travel plans.</p>
           <div class="badge">Personalized Consultation Available</div>
         </div>
-        <a href="#inquiry" class="btn" onclick="selectService('Visa: Japan / South Korea')">Apply for Visa</a>
+        <a href="#inquiry" class="btn" onclick="selectService('Visa: Japan / South Korea', event)">Apply for Visa</a>
       </div>
 
       <div class="card">
@@ -393,7 +402,7 @@
           <p>Appointment scheduling, travel insurance, and complete application form support.</p>
           <div class="badge">Accurate &amp; Thorough Processing</div>
         </div>
-        <a href="#inquiry" class="btn" onclick="selectService('Visa: Schengen / Other Countries')">Apply for Visa</a>
+        <a href="#inquiry" class="btn" onclick="selectService('Visa: Schengen / Other Countries', event)">Apply for Visa</a>
       </div>
     </div>
   </section>
@@ -404,17 +413,17 @@
       <form id="inquiryForm">
         <div class="group">
           <label for="customerName">Full Name</label>
-          <input type="text" id="customerName" required placeholder="Enter your name" />
+          <input type="text" id="customerName" required autocomplete="name" placeholder="Enter your name" />
         </div>
 
         <div class="group">
           <label for="customerPhone">Phone Number (Viber / WhatsApp / Telegram)</label>
-          <input type="tel" id="customerPhone" required placeholder="09xxxxxxxxx" />
+          <input type="tel" id="customerPhone" required autocomplete="tel" placeholder="09xxxxxxxxx" />
         </div>
 
         <div class="group">
           <label for="customerEmail">Email Address (Optional, for reply)</label>
-          <input type="email" id="customerEmail" placeholder="name@example.com" />
+          <input type="email" id="customerEmail" autocomplete="email" placeholder="name@example.com" />
         </div>
 
         <div class="group">
@@ -444,9 +453,9 @@
           <div class="backup-actions">
             <a href="tel:09798949942" class="btn-sm btn-call">Call 09 798 949 942</a>
             <button type="button" id="copyHotlineBtn" class="btn-sm btn-copy" onclick="copyHotline('09798949942', this)">Copy Number</button>
-            <a href="https://wa.me/959798949942" target="_blank" rel="noopener" class="btn-sm btn-whatsapp">WhatsApp</a>
+            <a href="https://wa.me/959798949942" target="_blank" rel="noopener noreferrer" class="btn-sm btn-whatsapp">WhatsApp</a>
             <a href="viber://chat?number=%2B959798949942" class="btn-sm btn-viber">Viber</a>
-            <a href="https://t.me/+959798949942" target="_blank" rel="noopener" class="btn-sm btn-telegram">Telegram</a>
+            <a href="https://t.me/+959798949942" target="_blank" rel="noopener noreferrer" class="btn-sm btn-telegram">Telegram</a>
             <button type="button" id="resetInquiryBtn" class="btn-sm btn-copy" style="display: none;" onclick="resetInquiryForm()">Submit Another Inquiry</button>
           </div>
         </div>
@@ -462,9 +471,9 @@
         <a href="tel:09798949942" class="phone-link">09 798 949 942</a>
         <div class="chat-btns">
           <button type="button" class="btn-sm btn-copy" onclick="copyHotline('09798949942', this)">Copy Number</button>
-          <a href="https://wa.me/959798949942" target="_blank" rel="noopener" class="btn-sm btn-whatsapp">WhatsApp</a>
+          <a href="https://wa.me/959798949942" target="_blank" rel="noopener noreferrer" class="btn-sm btn-whatsapp">WhatsApp</a>
           <a href="viber://chat?number=%2B959798949942" class="btn-sm btn-viber">Viber</a>
-          <a href="https://t.me/+959798949942" target="_blank" rel="noopener" class="btn-sm btn-telegram">Telegram</a>
+          <a href="https://t.me/+959798949942" target="_blank" rel="noopener noreferrer" class="btn-sm btn-telegram">Telegram</a>
         </div>
         <p class="hours-note">Office Hours: Mon–Sat, 9:00 AM – 5:00 PM (Online inquiries accepted 24/7)</p>
       </div>
@@ -479,7 +488,7 @@
 
       <div class="contact-item">
         <strong>Facebook Page</strong>
-        <a href="https://www.facebook.com/share/1EaQJWkBjG/" target="_blank" rel="noopener" class="phone-link">Global Way Travels on Facebook</a>
+        <a href="https://www.facebook.com/share/1EaQJWkBjG/" target="_blank" rel="noopener noreferrer" class="phone-link">Global Way Travels on Facebook</a>
         <p class="hours-note">Office Hours: Mon–Sat, 9:00 AM – 5:00 PM (Online inquiries accepted 24/7)</p>
       </div>
     </div>
@@ -490,7 +499,7 @@
     <p style="margin-top: 6px;">
       Phone: <a href="tel:09798949942">09 798 949 942</a>, <a href="tel:09781929624">09 781 929 624</a> |
       Email: <a href="mailto:kyawyeyinta@gmail.com">kyawyeyinta@gmail.com</a>, <a href="mailto:globalwayintegrated@gmail.com">globalwayintegrated@gmail.com</a> |
-      <a href="https://www.facebook.com/share/1EaQJWkBjG/" target="_blank" rel="noopener">Facebook</a> |
+      <a href="https://www.facebook.com/share/1EaQJWkBjG/" target="_blank" rel="noopener noreferrer">Facebook</a> |
       <a href="#privacy" onclick="openPrivacyModal(event)">Privacy Policy</a>
     </p>
     <p style="margin-top: 6px;">Office Hours: Mon–Sat, 9:00 AM – 5:00 PM (Online inquiries accepted 24/7)</p>
@@ -502,16 +511,21 @@
       <h3 id="privacyTitle">Privacy Policy</h3>
       <p>Global Way Integrated Travel &amp; Tourism Co.,Ltd collects only the details you submit (name, phone number, optional email, selected service, and travel notes) to respond to tour and visa inquiries.</p>
       <p>Inquiry submissions are routed through Formspree to our official email inbox and are not sold to third-party advertisers.</p>
-      <button type="button" class="btn-sm btn-call" onclick="closePrivacyModal()">Close</button>
+      <button type="button" id="closePrivacyBtn" class="btn-sm btn-call" onclick="closePrivacyModal()">Close</button>
     </div>
   </div>
 
   <script>
-function selectService(value) {
+let lastFocusedElement = null;
+
+function selectService(value, event) {
+  if (event) event.preventDefault();
   const select = document.getElementById("serviceType");
   if (select) select.value = value;
   const inquirySection = document.getElementById("inquiry");
   if (inquirySection) inquirySection.scrollIntoView({ behavior: "smooth", block: "start" });
+  const nameInput = document.getElementById("customerName");
+  if (nameInput) setTimeout(() => nameInput.focus({ preventScroll: true }), 350);
 }
 
 async function copyHotline(number, btnEl) {
@@ -522,6 +536,9 @@ async function copyHotline(number, btnEl) {
     } else {
       const temp = document.createElement("textarea");
       temp.value = number;
+      temp.setAttribute("readonly", "");
+      temp.style.position = "fixed";
+      temp.style.opacity = "0";
       document.body.appendChild(temp);
       temp.select();
       document.execCommand("copy");
@@ -550,15 +567,33 @@ function resetInquiryForm() {
 
 function openPrivacyModal(e) {
   if (e) e.preventDefault();
+  lastFocusedElement = document.activeElement;
   const modal = document.getElementById("privacyModal");
-  if (modal) modal.classList.add("is-open");
+  if (modal) {
+    modal.classList.add("is-open");
+    const closeBtn = document.getElementById("closePrivacyBtn");
+    if (closeBtn) closeBtn.focus();
+  }
 }
 
 function closePrivacyModal(e) {
   if (e && e.target !== e.currentTarget) return;
   const modal = document.getElementById("privacyModal");
   if (modal) modal.classList.remove("is-open");
+  if (lastFocusedElement && typeof lastFocusedElement.focus === "function") {
+    lastFocusedElement.focus();
+    lastFocusedElement = null;
+  }
 }
+
+document.addEventListener("keydown", function (e) {
+  if (e.key === "Escape") {
+    const modal = document.getElementById("privacyModal");
+    if (modal && modal.classList.contains("is-open")) {
+      closePrivacyModal();
+    }
+  }
+});
 
 document.getElementById("inquiryForm").addEventListener("submit", async function (e) {
   e.preventDefault();
