@@ -11,10 +11,10 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Setup Java
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: "17"
@@ -172,15 +172,21 @@ jobs:
           package com.globalway.travel;
 
           import android.annotation.SuppressLint;
+          import android.content.ActivityNotFoundException;
+          import android.content.Intent;
+          import android.net.Uri;
           import android.os.Bundle;
           import android.webkit.WebChromeClient;
+          import android.webkit.WebResourceRequest;
           import android.webkit.WebSettings;
           import android.webkit.WebView;
           import android.webkit.WebViewClient;
+          import android.widget.Toast;
           import androidx.appcompat.app.AppCompatActivity;
 
           public class MainActivity extends AppCompatActivity {
               private WebView webView;
+              private static final String HOME_URL = "https://globalwaytravels.github.io/globalwayintegratedtravel/";
 
               @SuppressLint("SetJavaScriptEnabled")
               @Override
@@ -195,9 +201,60 @@ jobs:
                   settings.setLoadWithOverviewMode(true);
                   settings.setUseWideViewPort(true);
 
-                  webView.setWebViewClient(new WebViewClient());
+                  webView.setWebViewClient(new WebViewClient() {
+                      @Override
+                      public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
+                          return handleUrl(view, request.getUrl().toString());
+                      }
+
+                      @Override
+                      @SuppressWarnings("deprecation")
+                      public boolean shouldOverrideUrlLoading(WebView view, String url) {
+                          return handleUrl(view, url);
+                      }
+
+                      private boolean handleUrl(WebView view, String url) {
+                          if (url == null) return false;
+                          Uri uri = Uri.parse(url);
+                          String scheme = uri.getScheme() != null ? uri.getScheme().toLowerCase() : "";
+
+                          if (scheme.equals("tel") || scheme.equals("mailto") || scheme.equals("viber") || scheme.equals("intent")) {
+                              try {
+                                  Intent intent = scheme.equals("intent")
+                                          ? Intent.parseUri(url, Intent.URI_INTENT_SCHEME)
+                                          : new Intent(Intent.ACTION_VIEW, uri);
+                                  startActivity(intent);
+                              } catch (Exception e) {
+                                  Toast.makeText(MainActivity.this, "Unable to open external app.", Toast.LENGTH_SHORT).show();
+                              }
+                              return true;
+                          }
+
+                          if (url.contains("wa.me") || url.contains("t.me") || url.contains("facebook.com") || url.contains("maps.app.goo.gl") || url.contains("goo.gl/maps")) {
+                              try {
+                                  startActivity(new Intent(Intent.ACTION_VIEW, uri));
+                              } catch (ActivityNotFoundException e) {
+                                  view.loadUrl(url);
+                              }
+                              return true;
+                          }
+
+                          return false;
+                      }
+
+                      @Override
+                      public void onReceivedError(WebView view, int errorCode, String description, String failingUrl) {
+                          String html = "<html><body style='font-family:sans-serif;padding:24px;text-align:center;'>"
+                                  + "<h3>Connection Issue</h3>"
+                                  + "<p>Please check your internet connection and try again.</p>"
+                                  + "<p><a href='tel:09798949942'>Call 09 798 949 942</a></p>"
+                                  + "</body></html>";
+                          view.loadDataWithBaseURL(HOME_URL, html, "text/html", "UTF-8", null);
+                      }
+                  });
+
                   webView.setWebChromeClient(new WebChromeClient());
-                  webView.loadUrl("https://globalwaytravels.github.io/globalwayintegratedtravel/");
+                  webView.loadUrl(HOME_URL);
               }
 
               @Override
@@ -217,7 +274,7 @@ jobs:
           ./gradlew assembleDebug
 
       - name: Upload APK artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: GlobalWayTravel-debug-apk
           path: app/build/outputs/apk/debug/app-debug.apk
