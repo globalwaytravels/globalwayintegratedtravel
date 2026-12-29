@@ -101,8 +101,8 @@ jobs:
                   applicationId "com.globalway.travel"
                   minSdk 23
                   targetSdk 34
-                  versionCode 2
-                  versionName "1.1"
+                  versionCode 3
+                  versionName "1.2"
               }
 
               buildTypes {
@@ -135,12 +135,12 @@ jobs:
 
           cat << 'EOF' > app/src/main/res/layout/activity_main.xml
           <?xml version="1.0" encoding="utf-8"?>
-          <FrameLayout xmlns:android="http://schemas.android.com/res/android"
+          <androidx.swiperefreshlayout.widget.SwipeRefreshLayout xmlns:android="http://schemas.android.com/apk/res/android"
+              android:id="@+id/swipeRefresh"
               android:layout_width="match_parent"
               android:layout_height="match_parent">
 
-              <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
-                  android:id="@+id/swipeRefresh"
+              <FrameLayout
                   android:layout_width="match_parent"
                   android:layout_height="match_parent">
 
@@ -149,18 +149,19 @@ jobs:
                       android:layout_width="match_parent"
                       android:layout_height="match_parent" />
 
-              </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+                  <ProgressBar
+                      android:id="@+id/progressBar"
+                      style="?android:attr/progressBarStyleHorizontal"
+                      android:layout_width="match_parent"
+                      android:layout_height="4dp"
+                      android:layout_gravity="top"
+                      android:max="100"
+                      android:progressTint="#0284c7"
+                      android:visibility="gone" />
 
-              <ProgressBar
-                  android:id="@+id/progressBar"
-                  style="?android:attr/progressBarStyleHorizontal"
-                  android:layout_width="match_parent"
-                  android:layout_height="3dp"
-                  android:max="100"
-                  android:progressTint="#0284c7"
-                  android:visibility="gone" />
+              </FrameLayout>
 
-          </FrameLayout>
+          </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
           EOF
 
           cat << 'EOF' > app/src/main/AndroidManifest.xml
