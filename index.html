@@ -8,6 +8,7 @@
   <meta name="theme-color" content="#0284c7" />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: sans-serif; }
+    html { scroll-behavior: smooth; }
     body { background: #f8fafc; color: #0f172a; line-height: 1.6; }
 
     .top-bar {
@@ -27,12 +28,11 @@
     header {
       background: #0f172a;
       color: #ffffff;
-      padding: 16px 24px;
+      padding: 12px 16px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
+      gap: 10px;
       position: sticky;
       top: 0;
       z-index: 10;
@@ -42,16 +42,23 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      font-size: 16px;
+      font-size: 15px;
       font-weight: bold;
       color: #38bdf8;
       text-decoration: none;
-      max-width: 100%;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    .logo span {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .logo img {
-      width: 44px;
-      height: 44px;
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
       background: #ffffff;
       padding: 0;
@@ -59,7 +66,21 @@
       flex-shrink: 0;
     }
 
-    nav a { color: #e2e8f0; text-decoration: none; margin-left: 18px; font-size: 15px; }
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      flex-shrink: 0;
+    }
+    nav::-webkit-scrollbar { display: none; }
+    nav a {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 13px;
+      white-space: nowrap;
+    }
     nav a:hover { color: #38bdf8; }
 
     .hero {
@@ -68,7 +89,7 @@
         center/cover no-repeat;
       color: #ffffff;
       text-align: center;
-      padding: 88px 20px;
+      padding: 84px 20px;
     }
     .hero h1 { font-size: 32px; margin-bottom: 12px; }
     .hero p { max-width: 640px; margin: 0 auto 24px; font-size: 16px; color: #e2e8f0; }
@@ -103,6 +124,8 @@
       font-size: 13px;
       font-weight: bold;
       text-decoration: none;
+      border: none;
+      cursor: pointer;
       margin-top: 8px;
     }
     .btn-whatsapp { background: #16a34a; color: #ffffff; }
@@ -113,8 +136,10 @@
     .btn-telegram:hover { background: #0369a1; }
     .btn-call { background: #0f172a; color: #ffffff; }
     .btn-call:hover { background: #1e293b; }
+    .btn-copy { background: #e2e8f0; color: #0f172a; }
+    .btn-copy:hover { background: #cbd5e1; }
 
-    .section { max-width: 1050px; margin: 52px auto; padding: 0 20px; }
+    .section { max-width: 1050px; margin: 52px auto; padding: 0 20px; scroll-margin-top: 84px; }
     .section h2 { text-align: center; font-size: 26px; margin-bottom: 24px; }
 
     .grid {
@@ -225,6 +250,29 @@
       font-size: 14px;
     }
     footer a { color: #38bdf8; text-decoration: none; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.7);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+    .modal-backdrop.is-open { display: flex; }
+    .modal-card {
+      background: #ffffff;
+      color: #0f172a;
+      border-radius: 12px;
+      max-width: 520px;
+      width: 100%;
+      padding: 24px;
+      text-align: left;
+    }
+    .modal-card h3 { margin-bottom: 10px; }
+    .modal-card p { font-size: 14px; color: #334155; margin-bottom: 10px; }
   </style>
 </head>
 <body>
@@ -242,10 +290,10 @@
       <span>Global Way Integrated Travel &amp; Tourism</span>
     </a>
 
-    <nav>
+    <nav aria-label="Main navigation">
       <a href="#tours">Tours</a>
-      <a href="#visa">Visa Services</a>
-      <a href="#inquiry">Inquiry / Booking</a>
+      <a href="#visa">Visa</a>
+      <a href="#inquiry">Inquiry</a>
       <a href="#contact">Contact</a>
     </nav>
   </header>
@@ -395,9 +443,11 @@
           <p id="resultSub" class="result-sub"></p>
           <div class="backup-actions">
             <a href="tel:09798949942" class="btn-sm btn-call">Call 09 798 949 942</a>
+            <button type="button" id="copyHotlineBtn" class="btn-sm btn-copy" onclick="copyHotline('09798949942', this)">Copy Number</button>
             <a href="https://wa.me/959798949942" target="_blank" rel="noopener" class="btn-sm btn-whatsapp">WhatsApp</a>
             <a href="viber://chat?number=%2B959798949942" class="btn-sm btn-viber">Viber</a>
             <a href="https://t.me/+959798949942" target="_blank" rel="noopener" class="btn-sm btn-telegram">Telegram</a>
+            <button type="button" id="resetInquiryBtn" class="btn-sm btn-copy" style="display: none;" onclick="resetInquiryForm()">Submit Another Inquiry</button>
           </div>
         </div>
       </form>
@@ -411,6 +461,7 @@
         <strong>Hotline / Viber / WhatsApp / Telegram</strong>
         <a href="tel:09798949942" class="phone-link">09 798 949 942</a>
         <div class="chat-btns">
+          <button type="button" class="btn-sm btn-copy" onclick="copyHotline('09798949942', this)">Copy Number</button>
           <a href="https://wa.me/959798949942" target="_blank" rel="noopener" class="btn-sm btn-whatsapp">WhatsApp</a>
           <a href="viber://chat?number=%2B959798949942" class="btn-sm btn-viber">Viber</a>
           <a href="https://t.me/+959798949942" target="_blank" rel="noopener" class="btn-sm btn-telegram">Telegram</a>
@@ -439,15 +490,74 @@
     <p style="margin-top: 6px;">
       Phone: <a href="tel:09798949942">09 798 949 942</a>, <a href="tel:09781929624">09 781 929 624</a> |
       Email: <a href="mailto:kyawyeyinta@gmail.com">kyawyeyinta@gmail.com</a>, <a href="mailto:globalwayintegrated@gmail.com">globalwayintegrated@gmail.com</a> |
-      <a href="https://www.facebook.com/share/1EaQJWkBjG/" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://www.facebook.com/share/1EaQJWkBjG/" target="_blank" rel="noopener">Facebook</a> |
+      <a href="#privacy" onclick="openPrivacyModal(event)">Privacy Policy</a>
     </p>
     <p style="margin-top: 6px;">Office Hours: Mon–Sat, 9:00 AM – 5:00 PM (Online inquiries accepted 24/7)</p>
-    <p style="margin-top: 8px;">© 2026 Global Way Integrated Travel &amp; Tourism Co.,Ltd. All rights reserved.</p>
+    <p style="margin-top: 8px;">&copy; 2026 Global Way Integrated Travel &amp; Tourism Co.,Ltd. All rights reserved.</p>
   </footer>
+
+  <div id="privacyModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="privacyTitle" onclick="closePrivacyModal(event)">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <h3 id="privacyTitle">Privacy Policy</h3>
+      <p>Global Way Integrated Travel &amp; Tourism Co.,Ltd collects only the details you submit (name, phone number, optional email, selected service, and travel notes) to respond to tour and visa inquiries.</p>
+      <p>Inquiry submissions are routed through Formspree to our official email inbox and are not sold to third-party advertisers.</p>
+      <button type="button" class="btn-sm btn-call" onclick="closePrivacyModal()">Close</button>
+    </div>
+  </div>
 
   <script>
 function selectService(value) {
-  document.getElementById("serviceType").value = value;
+  const select = document.getElementById("serviceType");
+  if (select) select.value = value;
+  const inquirySection = document.getElementById("inquiry");
+  if (inquirySection) inquirySection.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+async function copyHotline(number, btnEl) {
+  const original = btnEl ? btnEl.textContent : "Copy Number";
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(number);
+    } else {
+      const temp = document.createElement("textarea");
+      temp.value = number;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand("copy");
+      document.body.removeChild(temp);
+    }
+    if (btnEl) {
+      btnEl.textContent = "Copied!";
+      setTimeout(() => { btnEl.textContent = original; }, 1800);
+    }
+  } catch (e) {
+    if (btnEl) {
+      btnEl.textContent = number;
+      setTimeout(() => { btnEl.textContent = original; }, 2200);
+    }
+  }
+}
+
+function resetInquiryForm() {
+  const boxEl = document.getElementById("resultBox");
+  const resetBtn = document.getElementById("resetInquiryBtn");
+  const nameInput = document.getElementById("customerName");
+  if (boxEl) boxEl.style.display = "none";
+  if (resetBtn) resetBtn.style.display = "none";
+  if (nameInput) nameInput.focus();
+}
+
+function openPrivacyModal(e) {
+  if (e) e.preventDefault();
+  const modal = document.getElementById("privacyModal");
+  if (modal) modal.classList.add("is-open");
+}
+
+function closePrivacyModal(e) {
+  if (e && e.target !== e.currentTarget) return;
+  const modal = document.getElementById("privacyModal");
+  if (modal) modal.classList.remove("is-open");
 }
 
 document.getElementById("inquiryForm").addEventListener("submit", async function (e) {
@@ -455,6 +565,7 @@ document.getElementById("inquiryForm").addEventListener("submit", async function
 
   const form = e.target;
   const submitBtn = document.getElementById("submitBtn");
+  const resetBtn = document.getElementById("resetInquiryBtn");
   const name = document.getElementById("customerName").value.trim();
   const phone = document.getElementById("customerPhone").value.trim();
   const email = document.getElementById("customerEmail").value.trim();
@@ -477,12 +588,14 @@ document.getElementById("inquiryForm").addEventListener("submit", async function
   submitBtn.disabled = true;
   submitBtn.textContent = "Sending...";
 
-  function showResult(type, title, subtitle) {
+  function showResult(type, title, subtitle, allowReset) {
     boxEl.style.display = "block";
     boxEl.className = "result-box " + type;
     resultEl.className = type === "is-error" ? "is-error" : "";
     resultEl.textContent = title;
     subEl.textContent = subtitle;
+    if (resetBtn) resetBtn.style.display = allowReset ? "inline-block" : "none";
+    boxEl.scrollIntoView({ behavior: "smooth", block: "center" });
   }
 
   try {
@@ -496,27 +609,30 @@ document.getElementById("inquiryForm").addEventListener("submit", async function
       showResult(
         "is-success",
         "Thank you, " + name + ". Your inquiry has been received.",
-        "We will contact you on " + phone + " within 24 hours (Mon-Sat, 9:00 AM - 5:00 PM). For urgent requests, reach us directly below:"
+        "We will contact you on " + phone + " within 24 hours (Mon–Sat, 9:00 AM – 5:00 PM). For urgent requests, reach us directly below:",
+        true
       );
       form.reset();
     } else {
       showResult(
         "is-error",
         "Submission failed. Please try again.",
-        "If the issue continues, contact us directly via phone, WhatsApp, Viber, or Telegram below:"
+        "If the issue continues, contact us directly via phone, WhatsApp, Viber, or Telegram below:",
+        false
       );
     }
   } catch (err) {
     showResult(
       "is-error",
       "Network error. Please check your connection and try again.",
-      "For immediate assistance, reach us directly via phone, WhatsApp, Viber, or Telegram below:"
+      "For immediate assistance, reach us directly via phone, WhatsApp, Viber, or Telegram below:",
+      false
     );
   } finally {
     submitBtn.disabled = false;
     submitBtn.textContent = "Submit Inquiry";
   }
 });
-</script>
+  </script>
 </body>
 </html>
