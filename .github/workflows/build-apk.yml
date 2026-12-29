@@ -101,8 +101,8 @@ jobs:
                   applicationId "com.globalway.travel"
                   minSdk 23
                   targetSdk 34
-                  versionCode 3
-                  versionName "1.2"
+                  versionCode 4
+                  versionName "1.3"
               }
 
               buildTypes {
@@ -201,6 +201,7 @@ jobs:
           import android.net.Uri;
           import android.os.Bundle;
           import android.view.View;
+          import android.webkit.ValueCallback;
           import android.webkit.WebChromeClient;
           import android.webkit.WebResourceError;
           import android.webkit.WebResourceRequest;
@@ -213,9 +214,11 @@ jobs:
           import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 
           public class MainActivity extends AppCompatActivity {
+              private static final int FILE_CHOOSER_REQUEST_CODE = 1001;
               private WebView webView;
               private SwipeRefreshLayout swipeRefresh;
               private ProgressBar progressBar;
+              private ValueCallback<Uri[]> filePathCallback;
               private static final String HOME_URL = "https://globalwaytravels.github.io/globalwayintegratedtravel/";
               private static final String RETRY_URL = "https://globalway.local/retry";
 
@@ -234,6 +237,7 @@ jobs:
                   settings.setDomStorageEnabled(true);
                   settings.setLoadWithOverviewMode(true);
                   settings.setUseWideViewPort(true);
+                  settings.setAllowFileAccess(true);
 
                   swipeRefresh.setColorSchemeColors(0xFF0284C7);
                   swipeRefresh.setOnRefreshListener(() -> webView.reload());
@@ -331,9 +335,48 @@ jobs:
                               swipeRefresh.setRefreshing(false);
                           }
                       }
+
+                      @Override
+                      public boolean onShowFileChooser(
+                              WebView webView,
+                              ValueCallback<Uri[]> filePathCallback,
+                              FileChooserParams fileChooserParams) {
+                          if (MainActivity.this.filePathCallback != null) {
+                              MainActivity.this.filePathCallback.onReceiveValue(null);
+                          }
+                          MainActivity.this.filePathCallback = filePathCallback;
+
+                          Intent intent = fileChooserParams != null
+                                  ? fileChooserParams.createIntent()
+                                  : new Intent(Intent.ACTION_GET_CONTENT);
+                          intent.addCategory(Intent.CATEGORY_OPENABLE);
+                          if (intent.getType() == null) {
+                              intent.setType("*/*");
+                          }
+
+                          try {
+                              startActivityForResult(intent, FILE_CHOOSER_REQUEST_CODE);
+                          } catch (ActivityNotFoundException e) {
+                              MainActivity.this.filePathCallback = null;
+                              Toast.makeText(MainActivity.this, "No file picker available.", Toast.LENGTH_SHORT).show();
+                              return false;
+                          }
+                          return true;
+                      }
                   });
 
                   webView.loadUrl(HOME_URL);
+              }
+
+              @Override
+              protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+                  super.onActivityResult(requestCode, resultCode, data);
+                  if (requestCode == FILE_CHOOSER_REQUEST_CODE) {
+                      if (filePathCallback == null) return;
+                      Uri[] results = WebChromeClient.FileChooserParams.parseResult(resultCode, data);
+                      filePathCallback.onReceiveValue(results);
+                      filePathCallback = null;
+                  }
               }
 
               @Override
