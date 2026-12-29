@@ -309,6 +309,27 @@
       margin-top: 8px;
     }
 
+    .gw-notice-box {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+    }
+    .gw-notice-box ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13px;
+      line-height: 1.6;
+      color: #334155;
+    }
+    .gw-notice-box li {
+      margin-bottom: 6px;
+    }
+    .gw-notice-box li:last-child {
+      margin-bottom: 0;
+    }
+
     footer {
       background: #0f172a;
       color: #cbd5e1;
@@ -557,6 +578,15 @@
         </div>
 
         <button type="submit" id="submitBtn" class="btn" style="width: 100%;" data-i18n="btn_submit">Submit Inquiry</button>
+
+        <div class="gw-notice-box">
+          <ul>
+            <li><strong data-i18n="notice_prep_lbl">Preparation:</strong> <span data-i18n="notice_prep_txt">Required Passport/NRC copies will be requested privately after we confirm your inquiry.</span></li>
+            <li><strong data-i18n="notice_sec_lbl">Privacy &amp; Security:</strong> <span data-i18n="notice_sec_txt">Do not upload sensitive ID photos or payment slips on public forms; our team will guide you directly.</span></li>
+            <li><strong data-i18n="notice_step_lbl">Process:</strong> <span data-i18n="notice_step_txt">Submit your travel dates and destination first; document checklist and fee details will be shared by our staff.</span></li>
+          </ul>
+        </div>
+
         <div id="resultBox" class="result-box" style="display: none;" aria-live="polite">
           <p id="resultMsg"></p>
           <p id="resultSub" class="result-sub"></p>
@@ -693,6 +723,12 @@ const GW_I18N = {
     lbl_service: "Service Needed",
     lbl_notes: "Destination / Country & Preferred Dates",
     btn_submit: "Submit Inquiry",
+    notice_prep_lbl: "Preparation:",
+    notice_prep_txt: "Required Passport/NRC copies will be requested privately after we confirm your inquiry.",
+    notice_sec_lbl: "Privacy & Security:",
+    notice_sec_txt: "Do not upload sensitive ID photos or payment slips on public forms; our team will guide you directly.",
+    notice_step_lbl: "Process:",
+    notice_step_txt: "Submit your travel dates and destination first; document checklist and fee details will be shared by our staff.",
     contact_heading: "Direct Contact",
     office_phone_email: "Office Phone & Email",
     hours_note: "Office Hours: Mon–Sat, 9:00 AM – 5:00 PM (Online inquiries accepted 24/7)",
@@ -763,6 +799,12 @@ const GW_I18N = {
     lbl_service: "လိုအပ်သော ဝန်ဆောင်မှု",
     lbl_notes: "သွားလိုသောနိုင်ငံ / ခရီးစဉ်နှင့် ရက်များ",
     btn_submit: "စုံစမ်းချက် ပို့ရန်",
+    notice_prep_lbl: "ကြိုတင်ပြင်ဆင်ရန်:",
+    notice_prep_txt: "လိုအပ်သော Passport / မှတ်ပုံတင်မိတ္တူများကို စုံစမ်းချက် အတည်ပြုပြီးမှ သီးသန့်တောင်းခံပါမည်။",
+    notice_sec_lbl: "လုံခြုံရေး:",
+    notice_sec_txt: "ကိုယ်ရေးကိုယ်တာ ဓာတ်ပုံနှင့် ငွေလွှဲမှတ်တမ်းများကို ဖောင်ထဲ ထည့်မရေးပါနှင့်။ ကျွန်ုပ်တို့ဘက်မှ တိုက်ရိုက် လမ်းညွှန်ပေးပါမည်။",
+    notice_step_lbl: "ညှိနှိုင်းမှုအဆင့်:",
+    notice_step_txt: "ခရီးသွားရက်နှင့် နိုင်ငံကို အရင်ပို့ပေးပါ။ စာရွက်စာတမ်းစာရင်းနှင့် ဝန်ဆောင်ခကို ရုံးမှ ပြန်လည်ဆက်သွယ် ရှင်းပြပေးပါမည်။",
     contact_heading: "တိုက်ရိုက်ဆက်သွယ်ရန်",
     office_phone_email: "ရုံးဖုန်းနှင့် အီးမေးလ်",
     hours_note: "ရုံးချိန်: တနင်္လာ–စနေ၊ မနက် ၉:၀၀ – ညနေ ၅:၀၀ (Online မှ ၂၄ နာရီ လက်ခံပါသည်)",
