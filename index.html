@@ -66,6 +66,14 @@
       flex-shrink: 0;
     }
 
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+      min-width: 0;
+    }
+
     nav {
       display: flex;
       align-items: center;
@@ -82,6 +90,44 @@
       white-space: nowrap;
     }
     nav a:hover, nav a:focus-visible { color: #38bdf8; }
+
+    .gw-status-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .gw-badge {
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .gw-badge.is-open {
+      background: #dcfce7;
+      color: #166534;
+    }
+    .gw-badge.is-closed {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+    .gw-lang-btn {
+      padding: 4px 9px;
+      border-radius: 7px;
+      border: 1px solid #38bdf8;
+      background: #0f172a;
+      color: #38bdf8;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .gw-lang-btn:hover, .gw-lang-btn:focus-visible {
+      background: #38bdf8;
+      color: #0f172a;
+    }
 
     .hero {
       background: linear-gradient(rgba(15, 23, 42, 0.72), rgba(15, 23, 42, 0.72)),
@@ -162,6 +208,15 @@
     }
     .card h3 { margin-bottom: 6px; color: #0f172a; }
     .badge { color: #0284c7; font-weight: bold; font-size: 14px; margin-top: 8px; }
+
+    .gw-checklist {
+      margin: 10px 0 0;
+      padding-left: 18px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: #475569;
+    }
+    .gw-checklist li { margin-bottom: 3px; }
 
     .form-card {
       background: #ffffff;
@@ -286,9 +341,9 @@
 </head>
 <body>
   <div class="top-bar">
-    <div>Global Way Integrated Travel &amp; Tourism — Trusted Travel &amp; Visa Services</div>
+    <div data-i18n="top_tagline">Global Way Integrated Travel &amp; Tourism — Trusted Travel &amp; Visa Services</div>
     <div>
-      Hotline: <a href="tel:09798949942">09 798 949 942</a> |
+      <span data-i18n="hotline_label">Hotline:</span> <a href="tel:09798949942">09 798 949 942</a> |
       <a href="tel:09781929624">09 781 929 624</a>
     </div>
   </div>
@@ -299,135 +354,187 @@
       <span>Global Way Integrated Travel &amp; Tourism</span>
     </a>
 
-    <nav aria-label="Main navigation">
-      <a href="#tours">Tours</a>
-      <a href="#visa">Visa</a>
-      <a href="#inquiry">Inquiry</a>
-      <a href="#contact">Contact</a>
-    </nav>
+    <div class="header-right">
+      <nav aria-label="Main navigation">
+        <a href="#tours" data-i18n="nav_tours">Tours</a>
+        <a href="#visa" data-i18n="nav_visa">Visa</a>
+        <a href="#inquiry" data-i18n="nav_inquiry">Inquiry</a>
+        <a href="#contact" data-i18n="nav_contact">Contact</a>
+      </nav>
+
+      <div class="gw-status-wrap">
+        <span id="gwOfficeBadge" class="gw-badge is-closed">Closed</span>
+        <button type="button" id="gwLangToggle" class="gw-lang-btn" aria-label="Switch language">MM</button>
+      </div>
+    </div>
   </header>
 
   <section id="home" class="hero">
     <h1>Global Way Integrated Travel &amp; Tourism Co.,Ltd</h1>
-    <p>Domestic and international holiday packages, flight bookings, and global visa services arranged smoothly and reliably in one place.</p>
+    <p data-i18n="hero_desc">Domestic and international holiday packages, flight bookings, and global visa services arranged smoothly and reliably in one place.</p>
     <div class="hero-actions">
-      <a href="#inquiry" class="btn">Inquire Tour / Visa</a>
-      <a href="https://wa.me/959798949942" target="_blank" rel="noopener noreferrer" class="btn btn-outline">WhatsApp Chat</a>
+      <a href="#inquiry" class="btn" data-i18n="hero_cta_inquiry">Inquire Tour / Visa</a>
+      <a href="https://wa.me/959798949942" target="_blank" rel="noopener noreferrer" class="btn btn-outline" data-i18n="hero_cta_wa">WhatsApp Chat</a>
     </div>
   </section>
 
   <section id="tours" class="section">
-    <h2>Holiday Packages</h2>
+    <h2 data-i18n="tours_heading">Holiday Packages</h2>
     <div class="grid">
       <div class="card">
         <div>
-          <h3>Domestic Leisure Tours</h3>
-          <p>Custom trips to Chaung Tha, Ngwe Saung, Bagan, Inle Lake, Kalaw, and more.</p>
-          <div class="badge">Hotel + Transport + Tour Service</div>
+          <h3 data-i18n="tour_dom_title">Domestic Leisure Tours</h3>
+          <p data-i18n="tour_dom_desc">Custom trips to Chaung Tha, Ngwe Saung, Bagan, Inle Lake, Kalaw, and more.</p>
+          <div class="badge" data-i18n="tour_dom_badge">Hotel + Transport + Tour Service</div>
+          <ul class="gw-checklist">
+            <li data-i18n="chk_nrc">NRC / Passport copy</li>
+            <li data-i18n="chk_dates">Travel dates &amp; traveler count</li>
+            <li data-i18n="chk_room">Room preference (Single / Twin / Family)</li>
+          </ul>
         </div>
-        <a href="#inquiry" class="btn" onclick="selectService('Domestic Leisure Tour', event)">Inquire / Book Now</a>
+        <a href="#inquiry" class="btn" onclick="selectService('Domestic Leisure Tour', event)" data-i18n="btn_inquire_book">Inquire / Book Now</a>
       </div>
 
       <div class="card">
         <div>
-          <h3>International Tour Packages</h3>
-          <p>Holiday packages to Thailand, Singapore, Vietnam, China, India, Japan, and Europe.</p>
-          <div class="badge">Air Ticket + Hotel + Itinerary</div>
+          <h3 data-i18n="tour_intl_title">International Tour Packages</h3>
+          <p data-i18n="tour_intl_desc">Holiday packages to Thailand, Singapore, Vietnam, China, India, Japan, and Europe.</p>
+          <div class="badge" data-i18n="tour_intl_badge">Air Ticket + Hotel + Itinerary</div>
+          <ul class="gw-checklist">
+            <li data-i18n="chk_passport_6m">Passport (6+ months validity)</li>
+            <li data-i18n="chk_photo">2x2 photo &amp; NRC copy</li>
+            <li data-i18n="chk_visa_check">Visa status check for destination</li>
+          </ul>
         </div>
-        <a href="#inquiry" class="btn" onclick="selectService('International Tour Package', event)">Inquire / Book Now</a>
+        <a href="#inquiry" class="btn" onclick="selectService('International Tour Package', event)" data-i18n="btn_inquire_book">Inquire / Book Now</a>
       </div>
 
       <div class="card">
         <div>
-          <h3>Custom Group &amp; Family Tours</h3>
-          <p>Tailored private itineraries for families, companies, and group travelers.</p>
-          <div class="badge">Flexible Travel Dates Available</div>
+          <h3 data-i18n="tour_grp_title">Custom Group &amp; Family Tours</h3>
+          <p data-i18n="tour_grp_desc">Tailored private itineraries for families, companies, and group travelers.</p>
+          <div class="badge" data-i18n="tour_grp_badge">Flexible Travel Dates Available</div>
+          <ul class="gw-checklist">
+            <li data-i18n="chk_group_size">Estimated group size &amp; budget</li>
+            <li data-i18n="chk_dates">Travel dates &amp; traveler count</li>
+            <li data-i18n="chk_special">Special meal or accessibility notes</li>
+          </ul>
         </div>
-        <a href="#inquiry" class="btn" onclick="selectService('Custom Group & Family Tour', event)">Inquire / Book Now</a>
+        <a href="#inquiry" class="btn" onclick="selectService('Custom Group & Family Tour', event)" data-i18n="btn_inquire_book">Inquire / Book Now</a>
       </div>
     </div>
   </section>
 
   <section id="visa" class="section">
-    <h2>Visa Services</h2>
+    <h2 data-i18n="visa_heading">Visa Services</h2>
     <div class="grid">
       <div class="card">
         <div>
-          <h3>Myanmar Visa</h3>
-          <p>Myanmar eVisa, Tourist Visa, Business Visa, and Stay Extension assistance for international visitors.</p>
-          <div class="badge">Fast Online &amp; Embassy Processing</div>
+          <h3 data-i18n="visa_mm_title">Myanmar Visa</h3>
+          <p data-i18n="visa_mm_desc">Myanmar eVisa, Tourist Visa, Business Visa, and Stay Extension assistance for international visitors.</p>
+          <div class="badge" data-i18n="visa_badge_fast">Fast Online &amp; Embassy Processing</div>
+          <ul class="gw-checklist">
+            <li data-i18n="chk_passport_6m">Passport (6+ months validity)</li>
+            <li data-i18n="chk_photo">2x2 photo &amp; NRC copy</li>
+            <li data-i18n="chk_invite">Invitation / hotel booking (if business)</li>
+          </ul>
         </div>
-        <a href="#inquiry" class="btn" onclick="selectService('Visa: Myanmar (Tourist / Business)', event)">Apply for Visa</a>
+        <a href="#inquiry" class="btn" onclick="selectService('Visa: Myanmar (Tourist / Business)', event)" data-i18n="btn_apply_visa">Apply for Visa</a>
       </div>
 
       <div class="card">
         <div>
-          <h3>China Visa</h3>
-          <p>Tourist (L), Business (M), and Family Visit visa assistance including online form &amp; embassy submission.</p>
-          <div class="badge">Online Review &amp; Document Prep</div>
+          <h3 data-i18n="visa_cn_title">China Visa</h3>
+          <p data-i18n="visa_cn_desc">Tourist (L), Business (M), and Family Visit visa assistance including online form &amp; embassy submission.</p>
+          <div class="badge" data-i18n="visa_badge_doc">Online Review &amp; Document Prep</div>
+          <ul class="gw-checklist">
+            <li data-i18n="chk_passport_6m">Passport (6+ months validity)</li>
+            <li data-i18n="chk_photo">2x2 photo &amp; NRC copy</li>
+            <li data-i18n="chk_bank">Bank statement / invitation letter</li>
+          </ul>
         </div>
-        <a href="#inquiry" class="btn" onclick="selectService('Visa: China (Tourist / Business)', event)">Apply for Visa</a>
+        <a href="#inquiry" class="btn" onclick="selectService('Visa: China (Tourist / Business)', event)" data-i18n="btn_apply_visa">Apply for Visa</a>
       </div>
 
       <div class="card">
         <div>
-          <h3>India Visa</h3>
-          <p>India e-Visa, Tourist, Business, and Medical visa application support with document checklist and guidance.</p>
-          <div class="badge">Document Check &amp; Application Support</div>
+          <h3 data-i18n="visa_in_title">India Visa</h3>
+          <p data-i18n="visa_in_desc">India e-Visa, Tourist, Business, and Medical visa application support with document checklist and guidance.</p>
+          <div class="badge" data-i18n="visa_badge_support">Document Check &amp; Application Support</div>
+          <ul class="gw-checklist">
+            <li data-i18n="chk_passport_6m">Passport (6+ months validity)</li>
+            <li data-i18n="chk_photo">2x2 photo &amp; NRC copy</li>
+            <li data-i18n="chk_medical">Medical/business letter (if applicable)</li>
+          </ul>
         </div>
-        <a href="#inquiry" class="btn" onclick="selectService('Visa: India (Tourist / Business)', event)">Apply for Visa</a>
+        <a href="#inquiry" class="btn" onclick="selectService('Visa: India (Tourist / Business)', event)" data-i18n="btn_apply_visa">Apply for Visa</a>
       </div>
 
       <div class="card">
         <div>
-          <h3>Thailand &amp; Singapore Visa</h3>
-          <p>Tourist visa and business visa application support.</p>
-          <div class="badge">Document Check &amp; Preparation</div>
+          <h3 data-i18n="visa_th_title">Thailand &amp; Singapore Visa</h3>
+          <p data-i18n="visa_th_desc">Tourist visa and business visa application support.</p>
+          <div class="badge" data-i18n="visa_badge_prep">Document Check &amp; Preparation</div>
+          <ul class="gw-checklist">
+            <li data-i18n="chk_passport_6m">Passport (6+ months validity)</li>
+            <li data-i18n="chk_photo">2x2 photo &amp; NRC copy</li>
+            <li data-i18n="chk_bank">Bank statement / flight &amp; hotel plan</li>
+          </ul>
         </div>
-        <a href="#inquiry" class="btn" onclick="selectService('Visa: Thailand / Singapore', event)">Apply for Visa</a>
+        <a href="#inquiry" class="btn" onclick="selectService('Visa: Thailand / Singapore', event)" data-i18n="btn_apply_visa">Apply for Visa</a>
       </div>
 
       <div class="card">
         <div>
-          <h3>Japan &amp; South Korea Visa</h3>
-          <p>Assistance with passport documents, photos, bank statements, and travel plans.</p>
-          <div class="badge">Personalized Consultation Available</div>
+          <h3 data-i18n="visa_jp_title">Japan &amp; South Korea Visa</h3>
+          <p data-i18n="visa_jp_desc">Assistance with passport documents, photos, bank statements, and travel plans.</p>
+          <div class="badge" data-i18n="visa_badge_consult">Personalized Consultation Available</div>
+          <ul class="gw-checklist">
+            <li data-i18n="chk_passport_6m">Passport (6+ months validity)</li>
+            <li data-i18n="chk_bank">Bank statement &amp; employment proof</li>
+            <li data-i18n="chk_itinerary">Day-by-day itinerary</li>
+          </ul>
         </div>
-        <a href="#inquiry" class="btn" onclick="selectService('Visa: Japan / South Korea', event)">Apply for Visa</a>
+        <a href="#inquiry" class="btn" onclick="selectService('Visa: Japan / South Korea', event)" data-i18n="btn_apply_visa">Apply for Visa</a>
       </div>
 
       <div class="card">
         <div>
-          <h3>Schengen (Europe) &amp; Other Visas</h3>
-          <p>Appointment scheduling, travel insurance, and complete application form support.</p>
-          <div class="badge">Accurate &amp; Thorough Processing</div>
+          <h3 data-i18n="visa_eu_title">Schengen (Europe) &amp; Other Visas</h3>
+          <p data-i18n="visa_eu_desc">Appointment scheduling, travel insurance, and complete application form support.</p>
+          <div class="badge" data-i18n="visa_badge_thorough">Accurate &amp; Thorough Processing</div>
+          <ul class="gw-checklist">
+            <li data-i18n="chk_passport_6m">Passport (6+ months validity)</li>
+            <li data-i18n="chk_insurance">Travel insurance &amp; bank statement</li>
+            <li data-i18n="chk_itinerary">Appointment &amp; itinerary details</li>
+          </ul>
         </div>
-        <a href="#inquiry" class="btn" onclick="selectService('Visa: Schengen / Other Countries', event)">Apply for Visa</a>
+        <a href="#inquiry" class="btn" onclick="selectService('Visa: Schengen / Other Countries', event)" data-i18n="btn_apply_visa">Apply for Visa</a>
       </div>
     </div>
   </section>
 
   <section id="inquiry" class="section">
-    <h2>Tour &amp; Visa Inquiry Form</h2>
+    <h2 data-i18n="inquiry_heading">Tour &amp; Visa Inquiry Form</h2>
     <div class="form-card">
       <form id="inquiryForm">
         <div class="group">
-          <label for="customerName">Full Name</label>
+          <label for="customerName" data-i18n="lbl_name">Full Name</label>
           <input type="text" id="customerName" required autocomplete="name" placeholder="Enter your name" />
         </div>
 
         <div class="group">
-          <label for="customerPhone">Phone Number (Viber / WhatsApp / Telegram)</label>
+          <label for="customerPhone" data-i18n="lbl_phone">Phone Number (Viber / WhatsApp / Telegram)</label>
           <input type="tel" id="customerPhone" required autocomplete="tel" placeholder="09xxxxxxxxx" />
         </div>
 
         <div class="group">
-          <label for="customerEmail">Email Address (Optional, for reply)</label>
+          <label for="customerEmail" data-i18n="lbl_email">Email Address (Optional, for reply)</label>
           <input type="email" id="customerEmail" autocomplete="email" placeholder="name@example.com" />
         </div>
 
         <div class="group">
-          <label for="serviceType">Service Needed</label>
+          <label for="serviceType" data-i18n="lbl_service">Service Needed</label>
           <select id="serviceType">
             <option value="Domestic Leisure Tour">Domestic Leisure Tour</option>
             <option value="International Tour Package">International Tour Package</option>
@@ -442,11 +549,11 @@
         </div>
 
         <div class="group">
-          <label for="notes">Destination / Country &amp; Preferred Dates</label>
+          <label for="notes" data-i18n="lbl_notes">Destination / Country &amp; Preferred Dates</label>
           <textarea id="notes" rows="3" placeholder="Number of travelers, estimated dates, or questions..."></textarea>
         </div>
 
-        <button type="submit" id="submitBtn" class="btn" style="width: 100%;">Submit Inquiry</button>
+        <button type="submit" id="submitBtn" class="btn" style="width: 100%;" data-i18n="btn_submit">Submit Inquiry</button>
         <div id="resultBox" class="result-box" style="display: none;" aria-live="polite">
           <p id="resultMsg"></p>
           <p id="resultSub" class="result-sub"></p>
@@ -464,7 +571,7 @@
   </section>
 
   <section id="contact" class="section">
-    <h2>Direct Contact</h2>
+    <h2 data-i18n="contact_heading">Direct Contact</h2>
     <div class="contact-grid">
       <div class="contact-item">
         <strong>Hotline / Viber / WhatsApp / Telegram</strong>
@@ -475,21 +582,21 @@
           <a href="viber://chat?number=%2B959798949942" class="btn-sm btn-viber">Viber</a>
           <a href="https://t.me/+959798949942" target="_blank" rel="noopener noreferrer" class="btn-sm btn-telegram">Telegram</a>
         </div>
-        <p class="hours-note">Office Hours: Mon–Sat, 9:00 AM – 5:00 PM (Online inquiries accepted 24/7)</p>
+        <p class="hours-note" data-i18n="hours_note">Office Hours: Mon–Sat, 9:00 AM – 5:00 PM (Online inquiries accepted 24/7)</p>
       </div>
 
       <div class="contact-item">
-        <strong>Office Phone &amp; Email</strong>
+        <strong data-i18n="office_phone_email">Office Phone &amp; Email</strong>
         <a href="tel:09781929624" class="phone-link">09 781 929 624</a>
         <a href="mailto:kyawyeyinta@gmail.com" class="phone-link">kyawyeyinta@gmail.com</a>
         <a href="mailto:globalwayintegrated@gmail.com" class="phone-link">globalwayintegrated@gmail.com</a>
-        <p class="hours-note">Office Hours: Mon–Sat, 9:00 AM – 5:00 PM (Online inquiries accepted 24/7)</p>
+        <p class="hours-note" data-i18n="hours_note">Office Hours: Mon–Sat, 9:00 AM – 5:00 PM (Online inquiries accepted 24/7)</p>
       </div>
 
       <div class="contact-item">
         <strong>Facebook Page</strong>
         <a href="https://www.facebook.com/share/1EaQJWkBjG/" target="_blank" rel="noopener noreferrer" class="phone-link">Global Way Travels on Facebook</a>
-        <p class="hours-note">Office Hours: Mon–Sat, 9:00 AM – 5:00 PM (Online inquiries accepted 24/7)</p>
+        <p class="hours-note" data-i18n="hours_note">Office Hours: Mon–Sat, 9:00 AM – 5:00 PM (Online inquiries accepted 24/7)</p>
       </div>
     </div>
   </section>
@@ -500,23 +607,205 @@
       Phone: <a href="tel:09798949942">09 798 949 942</a>, <a href="tel:09781929624">09 781 929 624</a> |
       Email: <a href="mailto:kyawyeyinta@gmail.com">kyawyeyinta@gmail.com</a>, <a href="mailto:globalwayintegrated@gmail.com">globalwayintegrated@gmail.com</a> |
       <a href="https://www.facebook.com/share/1EaQJWkBjG/" target="_blank" rel="noopener noreferrer">Facebook</a> |
-      <a href="#privacy" onclick="openPrivacyModal(event)">Privacy Policy</a>
+      <a href="#privacy" onclick="openPrivacyModal(event)" data-i18n="privacy_link">Privacy Policy</a>
     </p>
-    <p style="margin-top: 6px;">Office Hours: Mon–Sat, 9:00 AM – 5:00 PM (Online inquiries accepted 24/7)</p>
+    <p style="margin-top: 6px;" data-i18n="hours_note">Office Hours: Mon–Sat, 9:00 AM – 5:00 PM (Online inquiries accepted 24/7)</p>
     <p style="margin-top: 8px;">&copy; 2026 Global Way Integrated Travel &amp; Tourism Co.,Ltd. All rights reserved.</p>
   </footer>
 
   <div id="privacyModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="privacyTitle" onclick="closePrivacyModal(event)">
     <div class="modal-card" onclick="event.stopPropagation()">
-      <h3 id="privacyTitle">Privacy Policy</h3>
-      <p>Global Way Integrated Travel &amp; Tourism Co.,Ltd collects only the details you submit (name, phone number, optional email, selected service, and travel notes) to respond to tour and visa inquiries.</p>
-      <p>Inquiry submissions are routed through Formspree to our official email inbox and are not sold to third-party advertisers.</p>
+      <h3 id="privacyTitle" data-i18n="privacy_link">Privacy Policy</h3>
+      <p data-i18n="privacy_p1">Global Way Integrated Travel &amp; Tourism Co.,Ltd collects only the details you submit (name, phone number, optional email, selected service, and travel notes) to respond to tour and visa inquiries.</p>
+      <p data-i18n="privacy_p2">Inquiry submissions are routed through Formspree to our official email inbox and are not sold to third-party advertisers.</p>
       <button type="button" id="closePrivacyBtn" class="btn-sm btn-call" onclick="closePrivacyModal()">Close</button>
     </div>
   </div>
 
   <script>
 let lastFocusedElement = null;
+let currentLang = localStorage.getItem("gw_lang") || "en";
+
+const GW_I18N = {
+  en: {
+    status_open: "Open",
+    status_closed: "Closed",
+    top_tagline: "Global Way Integrated Travel & Tourism — Trusted Travel & Visa Services",
+    hotline_label: "Hotline:",
+    nav_tours: "Tours",
+    nav_visa: "Visa",
+    nav_inquiry: "Inquiry",
+    nav_contact: "Contact",
+    hero_desc: "Domestic and international holiday packages, flight bookings, and global visa services arranged smoothly and reliably in one place.",
+    hero_cta_inquiry: "Inquire Tour / Visa",
+    hero_cta_wa: "WhatsApp Chat",
+    tours_heading: "Holiday Packages",
+    tour_dom_title: "Domestic Leisure Tours",
+    tour_dom_desc: "Custom trips to Chaung Tha, Ngwe Saung, Bagan, Inle Lake, Kalaw, and more.",
+    tour_dom_badge: "Hotel + Transport + Tour Service",
+    tour_intl_title: "International Tour Packages",
+    tour_intl_desc: "Holiday packages to Thailand, Singapore, Vietnam, China, India, Japan, and Europe.",
+    tour_intl_badge: "Air Ticket + Hotel + Itinerary",
+    tour_grp_title: "Custom Group & Family Tours",
+    tour_grp_desc: "Tailored private itineraries for families, companies, and group travelers.",
+    tour_grp_badge: "Flexible Travel Dates Available",
+    btn_inquire_book: "Inquire / Book Now",
+    visa_heading: "Visa Services",
+    visa_mm_title: "Myanmar Visa",
+    visa_mm_desc: "Myanmar eVisa, Tourist Visa, Business Visa, and Stay Extension assistance for international visitors.",
+    visa_cn_title: "China Visa",
+    visa_cn_desc: "Tourist (L), Business (M), and Family Visit visa assistance including online form & embassy submission.",
+    visa_in_title: "India Visa",
+    visa_in_desc: "India e-Visa, Tourist, Business, and Medical visa application support with document checklist and guidance.",
+    visa_th_title: "Thailand & Singapore Visa",
+    visa_th_desc: "Tourist visa and business visa application support.",
+    visa_jp_title: "Japan & South Korea Visa",
+    visa_jp_desc: "Assistance with passport documents, photos, bank statements, and travel plans.",
+    visa_eu_title: "Schengen (Europe) & Other Visas",
+    visa_eu_desc: "Appointment scheduling, travel insurance, and complete application form support.",
+    visa_badge_fast: "Fast Online & Embassy Processing",
+    visa_badge_doc: "Online Review & Document Prep",
+    visa_badge_support: "Document Check & Application Support",
+    visa_badge_prep: "Document Check & Preparation",
+    visa_badge_consult: "Personalized Consultation Available",
+    visa_badge_thorough: "Accurate & Thorough Processing",
+    btn_apply_visa: "Apply for Visa",
+    chk_nrc: "NRC / Passport copy",
+    chk_dates: "Travel dates & traveler count",
+    chk_room: "Room preference (Single / Twin / Family)",
+    chk_passport_6m: "Passport (6+ months validity)",
+    chk_photo: "2x2 photo & NRC copy",
+    chk_visa_check: "Visa status check for destination",
+    chk_group_size: "Estimated group size & budget",
+    chk_special: "Special meal or accessibility notes",
+    chk_invite: "Invitation / hotel booking (if business)",
+    chk_bank: "Bank statement / invitation letter",
+    chk_medical: "Medical/business letter (if applicable)",
+    chk_itinerary: "Day-by-day itinerary",
+    chk_insurance: "Travel insurance & bank statement",
+    inquiry_heading: "Tour & Visa Inquiry Form",
+    lbl_name: "Full Name",
+    lbl_phone: "Phone Number (Viber / WhatsApp / Telegram)",
+    lbl_email: "Email Address (Optional, for reply)",
+    lbl_service: "Service Needed",
+    lbl_notes: "Destination / Country & Preferred Dates",
+    btn_submit: "Submit Inquiry",
+    contact_heading: "Direct Contact",
+    office_phone_email: "Office Phone & Email",
+    hours_note: "Office Hours: Mon–Sat, 9:00 AM – 5:00 PM (Online inquiries accepted 24/7)",
+    privacy_link: "Privacy Policy",
+    privacy_p1: "Global Way Integrated Travel & Tourism Co.,Ltd collects only the details you submit (name, phone number, optional email, selected service, and travel notes) to respond to tour and visa inquiries.",
+    privacy_p2: "Inquiry submissions are routed through Formspree to our official email inbox and are not sold to third-party advertisers."
+  },
+  mm: {
+    status_open: "ဖွင့်ချိန်",
+    status_closed: "ပိတ်ချိန်",
+    top_tagline: "Global Way Integrated Travel & Tourism — ယုံကြည်စိတ်ချရသော ခရီးသွားနှင့် ဗီဇာဝန်ဆောင်မှု",
+    hotline_label: "ဟော့လိုင်း:",
+    nav_tours: "ခရီးစဉ်",
+    nav_visa: "ဗီဇာ",
+    nav_inquiry: "စုံစမ်းရန်",
+    nav_contact: "ဆက်သွယ်ရန်",
+    hero_desc: "ပြည်တွင်းပြည်ပ ခရီးစဉ်များ၊ လေယာဉ်လက်မှတ်နှင့် ဗီဇာဝန်ဆောင်မှုများကို တစ်နေရာတည်းတွင် အဆင်ပြေစွာ စီစဉ်ပေးနေပါသည်။",
+    hero_cta_inquiry: "ခရီးစဉ် / ဗီဇာ စုံစမ်းရန်",
+    hero_cta_wa: "WhatsApp ဖြင့်ဆက်သွယ်ရန်",
+    tours_heading: "ခရီးစဉ် Package များ",
+    tour_dom_title: "ပြည်တွင်း အပန်းဖြေခရီးစဉ်",
+    tour_dom_desc: "ချောင်းသာ၊ ငွေဆောင်၊ ပုဂံ၊ အင်းလေး၊ ကလောနှင့် အခြားဒေသများသို့ စိတ်ကြိုက်ခရီးစဉ်များ။",
+    tour_dom_badge: "ဟိုတယ် + ကား + ဝန်ဆောင်မှု",
+    tour_intl_title: "ပြည်ပ ခရီးစဉ် Package များ",
+    tour_intl_desc: "ထိုင်း၊ စင်ကာပူ၊ ဗီယက်နမ်၊ တရုတ်၊ အိန္ဒိယ၊ ဂျပန်နှင့် ဥရောပ ခရီးစဉ်များ။",
+    tour_intl_badge: "လေယာဉ် + ဟိုတယ် + ခရီးစဉ်",
+    tour_grp_title: "အဖွဲ့လိုက်နှင့် မိသားစုခရီးစဉ်",
+    tour_grp_desc: "မိသားစု၊ ကုမ္ပဏီနှင့် အဖွဲ့လိုက် ခရီးသွားများအတွက် သီးသန့်အစီအစဉ်များ။",
+    tour_grp_badge: "ရက်ညှိနှိုင်းနိုင်ပါသည်",
+    btn_inquire_book: "စုံစမ်း / ဘွတ်ကင်လုပ်ရန်",
+    visa_heading: "ဗီဇာဝန်ဆောင်မှုများ",
+    visa_mm_title: "မြန်မာဗီဇာ",
+    visa_mm_desc: "နိုင်ငံခြားသားများအတွက် eVisa၊ Tourist၊ Business နှင့် နေထိုင်ခွင့်သက်တမ်းတိုးဝန်ဆောင်မှု။",
+    visa_cn_title: "တရုတ်ဗီဇာ",
+    visa_cn_desc: "Tourist (L)၊ Business (M) နှင့် မိသားစုဝင်ဗီဇာ ဖောင်ဖြည့်နှင့် တင်သွင်းမှုအကူအညီ။",
+    visa_in_title: "အိန္ဒိယဗီဇာ",
+    visa_in_desc: "e-Visa၊ Tourist၊ Business နှင့် ဆေးကုသမှုဗီဇာ စာရွက်စာတမ်းစစ်ဆေးမှု။",
+    visa_th_title: "ထိုင်းနှင့် စင်ကာပူဗီဇာ",
+    visa_th_desc: "Tourist နှင့် Business ဗီဇာ လျှောက်ထားမှုအကူအညီ။",
+    visa_jp_title: "ဂျပန်နှင့် တောင်ကိုရီးယားဗီဇာ",
+    visa_jp_desc: "နိုင်ငံကူးလက်မှတ်၊ ဓာတ်ပုံ၊ ဘဏ်စာရင်းနှင့် ခရီးစဉ်အစီအစဉ် အကူအညီ။",
+    visa_eu_title: "ရှန်ဂန် (ဥရောပ) နှင့် အခြားဗီဇာများ",
+    visa_eu_desc: "ရက်ချိန်းယူခြင်း၊ ခရီးသွားအာမခံနှင့် လျှောက်လွှာပြင်ဆင်မှု။",
+    visa_badge_fast: "မြန်ဆန်သော Online / Embassy ဝန်ဆောင်မှု",
+    visa_badge_doc: "စာရွက်စာတမ်း စစ်ဆေးပြင်ဆင်မှု",
+    visa_badge_support: "စစ်ဆေးမှုနှင့် လျှောက်ထားမှုအကူအညီ",
+    visa_badge_prep: "စာရွက်စာတမ်း စစ်ဆေးပြင်ဆင်မှု",
+    visa_badge_consult: "သီးသန့်ဆွေးနွေးနိုင်ပါသည်",
+    visa_badge_thorough: "တိကျသေချာစွာ ဆောင်ရွက်ပေးသည်",
+    btn_apply_visa: "ဗီဇာလျှောက်ရန်",
+    chk_nrc: "မှတ်ပုံတင် / နိုင်ငံကူးလက်မှတ်မိတ္တူ",
+    chk_dates: "ခရီးသွားရက်နှင့် လူဦးရေ",
+    chk_room: "အခန်းအမျိုးအစား (Single / Twin / Family)",
+    chk_passport_6m: "နိုင်ငံကူးလက်မှတ် (သက်တမ်း ၆ လကျော်)",
+    chk_photo: "ဓာတ်ပုံ နှင့် မှတ်ပုံတင်မိတ္တူ",
+    chk_visa_check: "သွားမည့်နိုင်ငံအတွက် ဗီဇာလိုအပ်ချက်",
+    chk_group_size: "ခန့်မှန်းလူဦးရေနှင့် ဘတ်ဂျက်",
+    chk_special: "အစားအသောက် သို့မဟုတ် အထူးလိုအပ်ချက်",
+    chk_invite: "ဖိတ်စာ / ဟိုတယ်ဘွတ်ကင် (Business အတွက်)",
+    chk_bank: "ဘဏ်စာရင်း / ဖိတ်စာ",
+    chk_medical: "ဆေးစာ / ကုမ္ပဏီထောက်ခံစာ (လိုအပ်ပါက)",
+    chk_itinerary: "နေ့အလိုက် ခရီးစဉ်အသေးစိတ်",
+    chk_insurance: "ခရီးသွားအာမခံနှင့် ဘဏ်စာရင်း",
+    inquiry_heading: "ခရီးစဉ်နှင့် ဗီဇာ စုံစမ်းရန်ဖောင်",
+    lbl_name: "အမည်အပြည့်အစုံ",
+    lbl_phone: "ဖုန်းနံပါတ် (Viber / WhatsApp / Telegram)",
+    lbl_email: "အီးမေးလ် (ရွေးချယ်ရန်)",
+    lbl_service: "လိုအပ်သော ဝန်ဆောင်မှု",
+    lbl_notes: "သွားလိုသောနိုင်ငံ / ခရီးစဉ်နှင့် ရက်များ",
+    btn_submit: "စုံစမ်းချက် ပို့ရန်",
+    contact_heading: "တိုက်ရိုက်ဆက်သွယ်ရန်",
+    office_phone_email: "ရုံးဖုန်းနှင့် အီးမေးလ်",
+    hours_note: "ရုံးချိန်: တနင်္လာ–စနေ၊ မနက် ၉:၀၀ – ညနေ ၅:၀၀ (Online မှ ၂၄ နာရီ လက်ခံပါသည်)",
+    privacy_link: "ကိုယ်ရေးအချက်အလက် မူဝါဒ",
+    privacy_p1: "Global Way Integrated Travel & Tourism Co.,Ltd သည် ခရီးစဉ်နှင့် ဗီဇာစုံစမ်းမှုများကို ပြန်လည်ဖြေကြားရန်သာ သင်ပေးပို့သော အချက်အလက်များကို ရယူပါသည်။",
+    privacy_p2: "စုံစမ်းချက်များကို Formspree မှတစ်ဆင့် ရုံးအီးမေးလ်သို့ ပေးပို့ပြီး ပြင်ပကြော်ငြာကုမ္ပဏီများသို့ မရောင်းချပါ။"
+  }
+};
+
+function isYangonOpen() {
+  const now = new Date();
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: "Asia/Yangon",
+    weekday: "short",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false
+  }).formatToParts(now);
+  const map = Object.fromEntries(parts.map((p) => [p.type, p.value]));
+  const isWorkDay = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].includes(map.weekday);
+  const minutes = Number(map.hour) * 60 + Number(map.minute);
+  return isWorkDay && minutes >= 9 * 60 && minutes < 17 * 60;
+}
+
+function applyLanguageAndStatus() {
+  const dict = GW_I18N[currentLang] || GW_I18N.en;
+  document.documentElement.lang = currentLang === "mm" ? "my" : "en";
+
+  document.querySelectorAll("[data-i18n]").forEach((el) => {
+    const key = el.getAttribute("data-i18n");
+    if (dict[key]) el.textContent = dict[key];
+  });
+
+  const open = isYangonOpen();
+  const badge = document.getElementById("gwOfficeBadge");
+  if (badge) {
+    badge.textContent = open ? dict.status_open : dict.status_closed;
+    badge.classList.toggle("is-open", open);
+    badge.classList.toggle("is-closed", !open);
+  }
+
+  const langBtn = document.getElementById("gwLangToggle");
+  if (langBtn) {
+    langBtn.textContent = currentLang === "en" ? "MM" : "EN";
+  }
+}
 
 function selectService(value, event) {
   if (event) event.preventDefault();
@@ -585,6 +874,14 @@ function closePrivacyModal(e) {
     lastFocusedElement = null;
   }
 }
+
+document.addEventListener("click", function (e) {
+  if (e.target && e.target.id === "gwLangToggle") {
+    currentLang = currentLang === "en" ? "mm" : "en";
+    localStorage.setItem("gw_lang", currentLang);
+    applyLanguageAndStatus();
+  }
+});
 
 document.addEventListener("keydown", function (e) {
   if (e.key === "Escape") {
@@ -665,9 +962,12 @@ document.getElementById("inquiryForm").addEventListener("submit", async function
     );
   } finally {
     submitBtn.disabled = false;
-    submitBtn.textContent = "Submit Inquiry";
+    submitBtn.textContent = (GW_I18N[currentLang] || GW_I18N.en).btn_submit;
   }
 });
+
+applyLanguageAndStatus();
+setInterval(applyLanguageAndStatus, 60000);
   </script>
 </body>
 </html>
