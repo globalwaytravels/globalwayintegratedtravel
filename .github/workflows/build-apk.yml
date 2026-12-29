@@ -37,9 +37,9 @@ jobs:
       - name: Generate App Icons from Logo
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick
-          LOGO_FILE="IMG_20261205_031257.png"
+          LOGO_FILE="IMG_20261229_192813_023.jpg"
           if [ ! -f "$LOGO_FILE" ]; then
-            LOGO_FILE=$(find . -maxdepth 2 -type f -iname "*.png" | head -n 1)
+            LOGO_FILE=$(find . -maxdepth 2 -type f \( -iname "*.png" -o -iname "*.jpg" -o -iname "*.jpeg" \) | head -n 1)
           fi
           if [ -n "$LOGO_FILE" ] && [ -f "$LOGO_FILE" ]; then
             mkdir -p app/src/main/res/mipmap-mdpi \
